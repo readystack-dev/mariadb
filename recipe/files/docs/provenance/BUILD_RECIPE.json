@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "mariadb",
-  "image": "readystack/mariadb:12.3.4-CE-ubuntu24.04-r2",
+  "image": "readystack/mariadb:12.3.4-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/MariaDB/server",
@@ -37,8 +37,8 @@
     "vendored_deps": true,
     "_note": "The `mysql` command is a two-line /bin/sh wrapper that execs `mariadb`, not upstream's compat symlink: syft's mysql-binary classifier globs **/mysql, read the symlinked MariaDB client as Oracle MySQL 12.3.4 (cpe oracle:mysql), and grype matched Oracle's MySQL advisories to it (chain 1101, 2026-11-17: 4 high and 42 medium findings, none of them MariaDB's; the 26.x ranges Oracle added 2026-10 take in every MariaDB version). `mariadb` itself is still catalogued as mariadb@<version> (cpe mariadb:mariadb), so MariaDB's own CVEs are matched; Docker's official image ships no mysql* names at all. WITH_LIBAIO=ON with no liburing-dev: InnoDB uses libaio, never io_uring (Docker's default seccomp profile blocks io_uring). PLUGIN_AUTH_SOCKET=STATIC: the health check authenticates as mysql@localhost through unix_socket. libedit-dev: the client's line editor; MariaDB refuses system readline 6+ (GPLv3) unless NOT_FOR_DISTRIBUTION. SOURCE_REVISION=@COMMIT@ is expanded by gen_dockerfile from source.commit, so @@version_source_revision names the upstream commit although the build tree has no .git. git is deliberately NOT a build package. The Test install component (mariadb-test, mariadb-client-test, their man pages) is installed into a scratch prefix only to learn its file list, then removed.",
     "commit": "e4549ea60c98a8743ed4743d7f92174d8a0005d9",
-    "source_date_epoch": 1795161102,
-    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r2 was cut (2026-11-20T07:51:42Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
+    "source_date_epoch": 1796190771,
+    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r3 was cut (2026-12-02T05:52:51Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1794253802
   },

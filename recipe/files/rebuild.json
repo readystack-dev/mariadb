@@ -6,9 +6,9 @@
       "ref": "golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795161102,
-    "tree_hash": "sha256:af2c6760a7dea17692384f2264c02bc4d6dea5ef78214301aa0ca9abefb7f804"
+    "source_date_epoch": 1796190771,
+    "tree_hash": "sha256:45a67cae5ea826fd22e4da1c48565022e7437f25e05ebb092e7bcdc28130c28f"
   },
   "probe": {
     "exec": "test ! -e /var/lib/mysql/.readystack-init-incomplete && mariadb-admin --protocol=socket --user=mysql --silent ping",
@@ -34,8 +34,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:6e444ffc7661e79bdaa037813a8bb45c783e53a49ffcc7c580ad86192c3a8600",
-    "image_manifest_digest": "sha256:ae3fa51b2e0076304d55bfbc251d0420ceb0b016bb46d32a4bde58b5ffe49500",
-    "name": "docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r2"
+    "config_digest": "sha256:4d573c4e8d1088747b8dd8eb0ab6a8209984f5b86d4040cd63a6e1bd392333dc",
+    "image_manifest_digest": "sha256:1c00420c4e2449096ea5e2735c96a040985eb1746d4d3acd8be37f03557d1a35",
+    "name": "docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r3"
   }
 }
