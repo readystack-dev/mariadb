@@ -1,4 +1,4 @@
-# Provenance — MariaDB (`12.3.4-CE-ubuntu24.04-r3`)
+# Provenance — MariaDB (`12.3.4-CE-ubuntu24.04-r4`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,24 +13,24 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-c`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796190771` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796332959` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/mariadb:12.3.4-CE-ubuntu24.04-r3` — index digest `sha256:abd698097b2eaace51fb170a14f1e2988c12c618c5a22f211cac9f75ebdfcf02` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:1c00420c4e2449096ea5e2735c96a040985eb1746d4d3acd8be37f03557d1a35` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/mariadb:12.3.4-CE-ubuntu24.04-r4` — index digest `sha256:887df14fc5f86fa39118b4e15f1c7cda6259877a1f69e2386192d8005ec8f521` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:ce055fcb3e18fa83c4bcf5bf9589fd7cab3792175bf1918b2e23a343dcad9676` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mariadb:12.3.4-CE-ubuntu24.04-r3`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/mariadb:12.3.4-CE-ubuntu24.04-r4`
 
 ## Pinned inputs, and why
 
-- 23 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 3, pins in the kit's dockerfiles 5, readystack's build engine 6, dependencies upstream chose 2).
+- 25 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 5, pins in the kit's dockerfiles 5, readystack's build engine 6, dependencies upstream chose 2).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r3.trail.json`, published beside this archive and signed with the release key (`ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r3.trail.json.sigstore`), and readable at https://readystack.dev/products/mariadb/trail/12.3.4-CE-ubuntu24.04-r3.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/mariadb/trail/12.3.4-CE-ubuntu24.04-r4.
 

@@ -14,6 +14,16 @@
       "min_version": "2.39-0ubuntu8.12",
       "package": "libc6",
       "reason": "UBUNTU-CVE-2026-84243: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
     }
   ],
   "binaries_from_source": [
@@ -44,7 +54,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1343,
+  "chain_id": 1431,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -210,9 +220,9 @@
     "install_prefix": "/usr/local/mariadb",
     "ref": "mariadb-12.3.4",
     "repo": "https://github.com/MariaDB/server",
-    "source_date_epoch": 1796190771,
+    "source_date_epoch": 1796332959,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r3 was cut (2026-12-02T05:52:51Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r4 was cut (2026-12-03T21:22:39Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
     "source_prep": [
       "git submodule update --init --depth 1 libmariadb",
       "rm -f libmariadb/.git"

@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/mariadb-src/ .
-ARG SOURCE_DATE_EPOCH=1796190771
+ARG SOURCE_DATE_EPOCH=1796332959
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr/local/mariadb -DINSTALL_LAYOUT=STANDALONE '-DCOMPILATION_COMMENT=ReadyStack build of MariaDB Server' -DSOURCE_REVISION=e4549ea60c98a8743ed4743d7f92174d8a0005d9 -DUPDATE_SUBMODULES=OFF -DWITH_SSL=system -DWITH_ZLIB=system -DWITH_PCRE=system -DWITH_LIBFMT=system -DWITH_LIBAIO=ON -DWITH_URING=OFF -DWITH_JEMALLOC=no -DWITH_NUMA=OFF -DWITH_SYSTEMD=no -DWITH_WSREP=OFF -DWITH_UNIT_TESTS=OFF -DWITH_EMBEDDED_SERVER=OFF -DWITH_SBOM=OFF -DINSTALL_MYSQLTESTDIR= -DINSTALL_SQLBENCHDIR= -DPLUGIN_AUTH_SOCKET=STATIC -DPLUGIN_ROCKSDB=NO -DPLUGIN_COLUMNSTORE=NO -DPLUGIN_DUCKDB=NO -DPLUGIN_S3=NO -DPLUGIN_MROONGA=NO -DPLUGIN_SPIDER=NO -DPLUGIN_CONNECT=NO -DPLUGIN_OQGRAPH=NO -DPLUGIN_SPHINX=NO -DPLUGIN_VIDEX=NO -DPLUGIN_AUTH_PAM=NO -DPLUGIN_AUTH_PAM_V1=NO -DPLUGIN_AUTH_GSSAPI=NO -DPLUGIN_AUTH_GSSAPI_CLIENT=NO -DPLUGIN_HASHICORP_KEY_MANAGEMENT=NO -DPLUGIN_AWS_KEY_MANAGEMENT=NO -DPLUGIN_CRACKLIB_PASSWORD_CHECK=NO -DPLUGIN_PROVIDER_BZIP2=NO -DPLUGIN_PROVIDER_LZMA=NO -DPLUGIN_PROVIDER_LZO=NO -DPLUGIN_PROVIDER_SNAPPY=NO -DPLUGIN_PROVIDER_LZ4=NO -DPLUGIN_HANDLERSOCKET=NO -DPLUGIN_AUDIT_NULL=NO -DPLUGIN_AUTH_0X0100=NO -DPLUGIN_AUTH_TEST_PLUGIN=NO -DPLUGIN_DAEMON_EXAMPLE=NO -DPLUGIN_DEBUG_KEY_MANAGEMENT=NO -DPLUGIN_DIALOG_EXAMPLES=NO -DPLUGIN_EXAMPLE=NO -DPLUGIN_EXAMPLE_KEY_MANAGEMENT=NO -DPLUGIN_FTEXAMPLE=NO -DPLUGIN_FUNC_TEST=NO -DPLUGIN_QA_AUTH_CLIENT=NO -DPLUGIN_QA_AUTH_INTERFACE=NO -DPLUGIN_QA_AUTH_SERVER=NO -DPLUGIN_TEST_SQL_DISCOVERY=NO -DPLUGIN_TEST_SQL_SERVICE=NO -DPLUGIN_TEST_VERSIONING=NO -DPLUGIN_TYPE_TEST=NO
 RUN J=$(nproc); M=$(awk '/MemAvailable/ {print int($2/2097152)}' /proc/meminfo); [ "$M" -ge 1 ] || M=1; [ "$M" -lt "$J" ] && J=$M; echo "compiling with $J parallel jobs"; cmake --build build --parallel "$J"
@@ -29,11 +29,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796190771
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332959
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796190771
+ARG SOURCE_DATE_EPOCH=1796332959
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'mysql:x:999:999::/home/mysql:/bin/sh\n' >> /rootfs/etc/passwd && printf 'mysql:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/home/mysql /rootfs/var/lib/mysql /rootfs/run/mysqld /rootfs/var/lib/mysql-files /rootfs/docker-entrypoint-initdb.d && chown -R 999:999 /rootfs/home/mysql /rootfs/var/lib/mysql /rootfs/run/mysqld /rootfs/var/lib/mysql-files /rootfs/docker-entrypoint-initdb.d
@@ -56,11 +56,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796190771
+ARG SOURCE_DATE_EPOCH=1796332959
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PATH=/usr/local/mariadb/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8
 LABEL org.opencontainers.image.title="MariaDB"
-LABEL org.opencontainers.image.version="12.3.4-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="12.3.4-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/mariadb"
 LABEL org.opencontainers.image.description="MariaDB Server 12.3.4 (12.3 LTS) compiled from source (CE, non-root, offline-rebuildable)"
 LABEL org.opencontainers.image.licenses="GPL-2.0-only AND LGPL-2.1-or-later"

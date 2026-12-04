@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796190771,
-    "tree_hash": "sha256:45a67cae5ea826fd22e4da1c48565022e7437f25e05ebb092e7bcdc28130c28f"
+    "source_date_epoch": 1796332959,
+    "tree_hash": "sha256:c3e3011d46d5e26053a83c008fa59f9be0d07b0dfed4505b205d7fee6485f78e"
   },
   "probe": {
     "exec": "test ! -e /var/lib/mysql/.readystack-init-incomplete && mariadb-admin --protocol=socket --user=mysql --silent ping",
@@ -34,8 +34,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:4d573c4e8d1088747b8dd8eb0ab6a8209984f5b86d4040cd63a6e1bd392333dc",
-    "image_manifest_digest": "sha256:1c00420c4e2449096ea5e2735c96a040985eb1746d4d3acd8be37f03557d1a35",
-    "name": "docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:e45ae7f576dfd094370a7692017d01a9f227239e57fbd6b7e3e18899e1a39fae",
+    "image_manifest_digest": "sha256:ce055fcb3e18fa83c4bcf5bf9589fd7cab3792175bf1918b2e23a343dcad9676",
+    "name": "docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r4"
   }
 }
