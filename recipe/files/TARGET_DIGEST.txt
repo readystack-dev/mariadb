@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:ce055fcb3e18fa83c4bcf5bf9589fd7cab3792175bf1918b2e23a343dcad9676
-config_digest=sha256:e45ae7f576dfd094370a7692017d01a9f227239e57fbd6b7e3e18899e1a39fae
-tag=readystack/mariadb:12.3.4-CE-ubuntu24.04-r4
+image_manifest_digest=sha256:c104830f34991c6d49541ad846ea667c8576a9138538f45d1a48adf91c0f19e5
+config_digest=sha256:2818077c22bbf3249427b79be0a6074efe85b94acf47c41ade7f3933a324b6df
+tag=readystack/mariadb:12.3.4-CE-ubuntu24.04-r5
 probe_port=3306
 probe_path=/
 probe_timeout=180

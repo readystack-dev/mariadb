@@ -1,6 +1,6 @@
-# Build kit for `readystack/mariadb:12.3.4-CE-ubuntu24.04-r4`
+# Build kit for `readystack/mariadb:12.3.4-CE-ubuntu24.04-r5`
 
-This archive rebuilds the linux/amd64 image `readystack/mariadb:12.3.4-CE-ubuntu24.04-r4` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:ce055fcb3e18fa83c4bcf5bf9589fd7cab3792175bf1918b2e23a343dcad9676` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/mariadb:12.3.4-CE-ubuntu24.04-r5` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:c104830f34991c6d49541ad846ea667c8576a9138538f45d1a48adf91c0f19e5` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/mariadb; the product page is https://readystack.dev/products/mariadb.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.tar.gz    # -p keeps each file's mode
-cd 12.3.4-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r5.tar.gz    # -p keeps each file's mode
+cd 12.3.4-CE-ubuntu24.04-r5
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.rebuild.json.sigstore https://readystack.dev/api/kit/mariadb/12.3.4-CE-ubuntu24.04-r4/files/ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r4.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r5.rebuild.json.sigstore https://readystack.dev/api/kit/mariadb/12.3.4-CE-ubuntu24.04-r5/files/ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r5.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-mariadb-12.3.4-CE-ubuntu24.04-r5.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
