@@ -2,15 +2,17 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fmariadb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/mariadb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/mariadb)](https://hub.docker.com/r/readystack/mariadb)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fmariadb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/mariadb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/mariadb)](https://hub.docker.com/r/readystack/mariadb) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/mariadb) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # MariaDB: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/mariadb:12.3.4-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [12.3.4-CE-ubuntu24.04-r5](https://github.com/readystack-dev/mariadb/releases/tag/12.3.4-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/mariadb/tags), manifest digest `sha256:dc509624b3d8db46d027fdde28b2a5030d7e9fc25d0c116df853a599733d9794`
+- Image: [`docker.io/readystack/mariadb:12.3.4-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/mariadb/tags), manifest digest `sha256:c104830f34991c6d49541ad846ea667c8576a9138538f45d1a48adf91c0f19e5`
 - Product page: https://readystack.dev/products/mariadb
+- Source and build recipe: https://readystack.dev/products/mariadb/recipe
+- Build trail: https://readystack.dev/products/mariadb/trail/12.3.4-CE-ubuntu24.04-r5
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=mariadb
 
 ## The image
@@ -26,6 +28,18 @@ MariaDB Server is an open-source relational database with an SQL interface, plug
 A typical use: A web application keeps its customers, orders and content in MariaDB. A replica on a second server receives every change, so reports can run there without slowing the main database, and a current copy of the data is ready if the primary server fails.
 
 From the upstream project's own description: https://github.com/MariaDB/server, https://mariadb.org/about/.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 20 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`mysql`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/mariadb.
 
 MariaDB is distributed under its upstream licence (GPL-2.0-only AND LGPL-2.1-or-later); the kit contains upstream's source under that licence, and each vendored component under its own.
 
