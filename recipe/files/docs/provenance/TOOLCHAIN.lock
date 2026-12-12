@@ -24,6 +24,21 @@
       "min_version": "3.0.13-0ubuntu3.18",
       "package": "openssl",
       "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libgcc-s1",
+      "reason": "USN-9787-1: libgcc-s1 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libstdc++6",
+      "reason": "USN-9787-1: libstdc++6 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     }
   ],
   "binaries_from_source": [
@@ -54,7 +69,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1531,
+  "chain_id": 1593,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -220,9 +235,9 @@
     "install_prefix": "/usr/local/mariadb",
     "ref": "mariadb-12.3.4",
     "repo": "https://github.com/MariaDB/server",
-    "source_date_epoch": 1796793837,
+    "source_date_epoch": 1797053101,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r5 was cut (2026-12-09T05:23:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 12.3.4-CE-ubuntu24.04-r6 was cut (2026-12-12T05:25:01Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e4549ea60c98, dated 2026-11-09T19:50:02Z (source.commit_epoch).",
     "source_prep": [
       "git submodule update --init --depth 1 libmariadb",
       "rm -f libmariadb/.git"
